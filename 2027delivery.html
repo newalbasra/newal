@@ -83,8 +83,7 @@
     .remove-product { background:none; border:0; color:var(--red); font-size:16px; padding:0 3px; }
     .delivery-note { margin-top:10px; padding:7px 10px; border:1px solid #dce6ee; border-right:3px solid var(--blue); background:#f7fafc; break-inside:avoid; }
     .delivery-note h4 { color:var(--navy); margin:0 0 4px; font-size:10px; }
-    .delivery-note ul { margin:0; padding-right:13px; display:grid; grid-template-columns:1fr 1fr; gap:2px 15px; font-size:8.7px; line-height:1.6; }
-    .delivery-note li:last-child { grid-column:1/-1; }
+    .delivery-note p { margin:0; font-size:9px; line-height:1.6; }
     .confirmation-line { display:flex; justify-content:space-between; align-items:flex-end; gap:14px; margin-top:11px; padding:8px 0 0; border-top:1px solid #dfe7ee; break-inside:avoid; }
     .workshop-signature { width:36%; color:var(--navy); text-align:center; font-weight:800; font-size:9px; }
     .workshop-signature .line { margin-top:27px; border-top:1px solid #8196a8; padding-top:4px; }
@@ -103,8 +102,6 @@
       .agent-fields { grid-template-columns:1fr 1fr; }
       .agent-fields .name-field { grid-column:1/-1; }
       .signature-panel { min-height:57px; }
-      .delivery-note ul { grid-template-columns:1fr; }
-      .delivery-note li:last-child { grid-column:auto; }
       .footer { font-size:8px; }
     }
     @page { size:A4 portrait; margin:8mm 8mm 8mm 8mm; }
@@ -136,8 +133,7 @@
       .product-table th { padding:2px 1px; font-size:8px; }
       .product-table input { height:20px; padding:1px 2px; font-size:9px; box-shadow:none!important; }
       .delivery-note { margin-top:7px; padding:5px 8px; }
-      .delivery-note ul { display:grid; grid-template-columns:1fr 1fr; gap:1px 12px; font-size:8px; line-height:1.4; }
-      .delivery-note li:last-child { grid-column:1/-1; }
+      .delivery-note p { font-size:8.5px; line-height:1.4; }
       .confirmation-line { margin-top:8px; padding-top:5px; }
       .workshop-signature .line { margin-top:23px; }
       .footer { margin-top:7px; padding-top:4px; font-size:8px; }
@@ -190,15 +186,9 @@
         <div class="no-print" style="text-align:center;margin-bottom:22px"><button class="btn btn-add" id="addAgentBottom" type="button">＋ إضافة وكيل آخر إلى نفس الوصل</button></div>
       </section>
 
-      <section class="delivery-note" aria-label="الشروط">
-        <h4>شروط وأحكام الصيانة والتسليم:</h4>
-        <ul>
-          <li>الشركة لن تسلم أي منتج إلا بوجود الوصل الورقي.</li>
-          <li>يسقط الضمان إذا تم فتح المنتج خارج الورشة المركزية أو إحدى الورش المعتمدة.</li>
-          <li>مدة الضمان سنة واحدة ولا يشمل حالات الكسر أو سوء الاستخدام.</li>
-          <li>يسقط الحق باستلام المنتج بعد مرور أسبوعين على إكمال صيانته.</li>
-          <li><strong>يقر كل مستلم بتسلم المنتجات المدرجة في قسمه بحالة جيدة وخالية من أي كسور ظاهرية، وذلك بتوقيعه المقابل لاسمه.</strong></li>
-        </ul>
+      <section class="delivery-note" aria-label="إقرار الاستلام">
+        <h4>إقرار استلام المنتجات</h4>
+        <p><strong>يقر كل وكيل أو مستلم، بتوقيعه مقابل اسمه، باستلام المنتجات المدرجة ضمن قسمه بحالة جيدة وخالية من أي كسور ظاهرية.</strong></p>
       </section>
 
       <section class="confirmation-line" aria-label="توقيع التسليم">
