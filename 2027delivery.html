@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#192e49">
-  <title>NEWAL | وصل تسليم جماعي - Excel Autofill</title>
+  <title>NEWAL | وصل تسليم جماعي - Excel Autofill + A4 Pages</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -134,43 +134,63 @@
       .signature-panel { min-height:57px; }
       .footer { font-size:8px; }
     }
-    @page { size:A4 portrait; margin:8mm 8mm 8mm 8mm; }
+    /* Print preview is measurable even while off-screen: an exact A4 canvas per sheet. */
+    #printWorkspace { position:absolute; left:-12000px; top:0; width:210mm; visibility:hidden; pointer-events:none; z-index:90; }
+    #printSheets { display:flex; flex-direction:column; align-items:center; gap:18px; }
+    .preview-toolbar { display:none; }
+    .print-sheet { background:#fff; width:210mm; height:297mm; flex:none; overflow:hidden; padding:0 8mm 7mm; display:flex; flex-direction:column; box-sizing:border-box; color:var(--ink); box-shadow:0 10px 24px #10213b18; }
+    .print-sheet .top-stripe { height:2.5px; flex:none; margin-inline:-8mm; }
+    .print-sheet .print-page-body { display:flex; flex-direction:column; flex:1; min-height:0; padding-top:5mm; }
+    .print-sheet .header { flex:none; padding-bottom:6px; }
+    .print-sheet .brand-symbol { width:32px; height:32px; }
+    .print-sheet .brand h1, .print-sheet .heading h2 { font-size:13px; }
+    .print-sheet .heading p { font-size:8.5px; }
+    .print-sheet .summary { margin-top:6px; flex:none; }
+    .print-sheet .metric { padding:2px 8px; }
+    .print-sheet .metric strong { font-size:13px; }
+    .print-sheet .document-details { grid-template-columns:1fr 1fr 1.4fr; gap:8px; margin:7px 0 8px; flex:none; }
+    .print-sheet .field label { margin-bottom:1px; }
+    .print-sheet .print-value { display:block; min-height:21px; padding:2px 4px; font-size:9px; font-weight:700; border-bottom:1px solid #b9c9d7; overflow-wrap:anywhere; white-space:pre-wrap; line-height:1.4; }
+    .print-sheet .section-head { margin-bottom:5px; flex:none; }
+    .print-sheet .section-head small { font-size:8px; }
+    .print-sheet .page-agent-area { min-height:0; flex:1 1 auto; overflow:visible; }
+    .print-sheet .agent-card { margin-bottom:6px; border-radius:3px; break-inside:avoid; }
+    .print-sheet .agent-titlebar { padding:2px 8px; min-height:19px; }
+    .print-sheet .agent-content { grid-template-columns:minmax(0,1fr) 120px; gap:7px; padding:4px 7px 5px; }
+    .print-sheet .agent-fields { grid-template-columns:1.4fr 1fr 1.1fr; gap:7px; margin-bottom:4px; }
+    .print-sheet .agent-fields .field .print-value { min-height:20px; padding:1px 3px; font-size:9px; }
+    .print-sheet .signature-panel { min-height:67px; padding:4px; }
+    .print-sheet .signature-caption { font-size:8.5px; }
+    .print-sheet .signature-rule { font-size:7px; }
+    .print-sheet .product-table th { padding:2px 1px; font-size:8px; }
+    .print-sheet .product-table td .print-value { min-height:20px; padding:2px 2px; font-size:8.2px; font-weight:600; line-height:1.3; text-align:center; border:0; overflow-wrap:anywhere; }
+    .print-sheet .product-table .serial-print { font-size:7px!important; letter-spacing:-.1px; direction:ltr; }
+    .print-sheet .product-table .ref-print { direction:ltr; }
+    .print-sheet .delivery-note { flex:none; margin-top:6px; padding:5px 8px; }
+    .print-sheet .delivery-note p { font-size:8.3px; line-height:1.4; }
+    .print-sheet .confirmation-line { flex:none; margin-top:7px; padding-top:4px; }
+    .print-sheet .workshop-signature .line { margin-top:20px; }
+    .print-sheet .footer { flex:none; margin-top:7px; padding-top:4px; font-size:8px; }
+    .print-sheet .page-number { flex:none; min-height:10px; margin-top:3px; font:700 8px Arial,sans-serif; color:#74879b; text-align:center; direction:rtl; }
+    .print-sheet .print-clone .agent-actions, .print-sheet .print-clone .row-action { display:none!important; }
+    body.preview-open { overflow:hidden; }
+    body.preview-open #printWorkspace { position:fixed; inset:0; left:0; top:0; width:100%; height:100vh; visibility:visible; pointer-events:auto; overflow:auto; background:#e5edf4; padding:74px 12px 28px; }
+    body.preview-open #printSheets { gap:18px; }
+    body.preview-open .preview-toolbar { position:fixed; top:0; right:0; left:0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; min-height:59px; padding:9px 18px; background:#fff; border-bottom:1px solid #d3e2ed; box-shadow:0 2px 10px #142c4016; z-index:1; }
+    body.preview-open .preview-toolbar strong { color:var(--navy); font-size:13px; }
+    body.preview-open .preview-toolbar span { color:#537086; margin-inline-end:auto; }
+    @page { size:A4 portrait; margin:0; }
+
     @media print {
       html,body { background:#fff!important; padding:0!important; margin:0!important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-      .no-print, .toolbar, .agent-actions, .col-action, .row-action { display:none!important; }
-      .paper { width:100%; max-width:none; min-height:0; margin:0; padding:0; border:0; box-shadow:none; overflow:visible; }
-      .top-stripe { height:2px; }
-      .paper-body { padding:4px 1px 0; zoom:var(--print-zoom,1); width:var(--print-width,100%); }
-      .header { padding-bottom:7px; }
-      .brand-symbol { height:32px; width:32px; }
-      .brand h1, .heading h2 { font-size:13px; }
-      .summary { margin-top:6px; }
-      .metric { padding:2px 8px; }
-      .metric strong { font-size:13px; }
-      .document-details { grid-template-columns:1fr 1fr 1.4fr; gap:8px; margin:7px 0 8px; }
-      .field label { margin-bottom:1px; }
-      .field input { height:21px; padding:1px 3px; font-size:9px; border:none; border-bottom:1px solid #b9c9d7; border-radius:0; background:transparent!important; }
-      .section-head { margin-bottom:5px; }
-      .agent-card { margin-bottom:6px; border-radius:3px; }
-      .agent-titlebar { padding:2px 8px; min-height:19px; }
-      .agent-content { grid-template-columns:minmax(0,1fr) 120px; gap:7px; padding:4px 7px 5px; }
-      .agent-fields { display:grid; grid-template-columns:1.4fr 1fr 1.1fr; gap:7px; margin-bottom:4px; }
-      .agent-fields .name-field { grid-column:auto; }
-      .agent-fields .field input { height:20px; padding:1px 3px; font-size:9px; }
-      .signature-panel { min-height:67px; padding:4px; }
-      .signature-caption { font-size:8.5px; }
-      .signature-rule { font-size:7px; }
-      .product-table th { padding:2px 1px; font-size:8px; }
-      .product-table input { height:20px; padding:1px 2px; font-size:8.3px; box-shadow:none!important; }
-      .product-table input[data-product-field="serial"] { font-size:7px; letter-spacing:-.35px; }
-      .delivery-note { margin-top:7px; padding:5px 8px; }
-      .delivery-note p { font-size:8.5px; line-height:1.4; }
-      .confirmation-line { margin-top:8px; padding-top:5px; }
-      .workshop-signature .line { margin-top:23px; }
-      .footer { margin-top:7px; padding-top:4px; font-size:8px; }
-      input::placeholder { color:transparent!important; }
-      .print-hidden-empty { display:none!important; }
-      tr { break-inside:avoid; page-break-inside:avoid; }
+      body > .toolbar, body > .paper, body > .import-overlay { display:none!important; }
+      #printWorkspace { display:block!important; position:static!important; inset:auto!important; width:auto!important; height:auto!important; padding:0!important; margin:0!important; visibility:visible!important; pointer-events:none!important; overflow:visible!important; background:#fff!important; }
+      #printSheets { display:block!important; margin:0!important; padding:0!important; gap:0!important; }
+      #printWorkspace .preview-toolbar { display:none!important; }
+      .print-sheet { width:210mm!important; height:297mm!important; min-height:297mm!important; max-height:297mm!important; margin:0!important; padding:0 8mm 7mm!important; box-shadow:none!important; border:0!important; overflow:hidden!important; break-inside:avoid; page-break-inside:avoid; break-after:page; page-break-after:always; }
+      .print-sheet:last-child { break-after:auto; page-break-after:auto; }
+      .print-sheet .top-stripe { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      body.preview-open { overflow:visible!important; }
     }
   </style>
 </head>
@@ -178,6 +198,7 @@
   <div class="toolbar no-print">
     <div class="toolbar-group">
       <button id="printBtn" class="btn btn-primary" type="button">🖨️ طباعة / حفظ PDF</button>
+      <button id="previewPrintBtn" class="btn" type="button">📄 معاينة صفحات A4</button>
       <button id="importExcelBtn" class="btn" type="button">📥 استيراد ملف Excel</button>
       <input id="excelFile" class="import-file" type="file" accept=".xlsx,.xlsm,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
       <button id="addAgentTop" class="btn btn-add" type="button">＋ إضافة وكيل جديد</button>
@@ -197,7 +218,7 @@
         <div class="heading">
           <div class="eyebrow">DELIVERY RECEIPT</div>
           <h2>وصل تسليم جماعي</h2>
-          <p>تسليم عدة وكلاء في وصل A4 واحد</p>
+          <p>وصل تسليم متعدد الوكلاء — صفحات A4 منظمة</p>
         </div>
       </header>
 
@@ -214,7 +235,7 @@
       </section>
 
       <section aria-label="قائمة الوكلاء">
-        <div class="section-head"><h3>قائمة الوكلاء والمنتجات المستلمة</h3><small>يمكن التعديل يدوياً بعد الاستيراد من Excel — توقيع مستقل لكل وكيل</small></div>
+        <div class="section-head"><h3>قائمة الوكلاء والمنتجات المستلمة</h3><small>يمكن التعديل بعد الاستيراد — الطباعة تقسم الوصل إلى صفحات A4 دون تقسيم الوكيل</small></div>
         <div id="agentsList"></div>
         <div class="no-print" style="text-align:center;margin-bottom:22px"><button class="btn btn-add" id="addAgentBottom" type="button">＋ إضافة وكيل آخر إلى نفس الوصل</button></div>
       </section>
@@ -236,6 +257,18 @@
       </footer>
     </div>
   </main>
+
+
+  <!-- صفحات الطباعة المنفصلة: الترويسة والتذييل يتكرران، وكل وكيل يبقى كتلة واحدة -->
+  <div id="printWorkspace" aria-hidden="true">
+    <div class="preview-toolbar no-print">
+      <strong>معاينة الطباعة — صفحات A4</strong>
+      <span id="previewStatus">جارِ تجهيز الصفحات...</span>
+      <button id="closePreviewBtn" class="btn" type="button">العودة للتعديل</button>
+      <button id="printFromPreviewBtn" class="btn btn-primary" type="button">🖨️ طباعة الصفحات</button>
+    </div>
+    <div id="printSheets"></div>
+  </div>
 
   <template id="agentTemplate">
     <article class="agent-card">
@@ -474,30 +507,137 @@
         if (!confirm('إنشاء وصل جديد؟ سيتم مسح بيانات الوصل الحالي المحفوظة على هذا الجهاز.')) return;
         initialize(true);
       });
-      function fitOneA4Page() {
-        const root = document.documentElement;
-        root.style.setProperty('--print-zoom', '1');
-        root.style.setProperty('--print-width', '100%');
-        if (!window.matchMedia('print').matches) return;
-        // A4 page height 297 mm, printable after 8 mm top/bottom = 281 mm.
-        const maxHeight = 276 * 96 / 25.4;
-        const body = document.querySelector('.paper-body');
-        const usedHeight = body.getBoundingClientRect().height + 6;
-        if (usedHeight > maxHeight) {
-          const ratio = Math.max(0.62, Math.min(1, maxHeight / usedHeight));
-          root.style.setProperty('--print-zoom', String(ratio));
-          root.style.setProperty('--print-width', String(100 / ratio) + '%');
-        }
+      /* Repeated A4 page shells; agents are indivisible blocks in pagination. */
+      const printWorkspace = document.getElementById('printWorkspace');
+      const printSheets = document.getElementById('printSheets');
+      let lastPageCount = 0;
+      function textClone(original) {
+        const clone = original.cloneNode(true);
+        const sourceInputs = Array.from(original.querySelectorAll('input'));
+        const targetInputs = Array.from(clone.querySelectorAll('input'));
+        targetInputs.forEach(function (target, index) {
+          const originalInput = sourceInputs[index];
+          const span = document.createElement('span');
+          span.className = 'print-value';
+          const field = originalInput.dataset.productField || '';
+          if (field === 'serial') span.classList.add('serial-print');
+          if (field === 'reference') span.classList.add('ref-print');
+          if (originalInput.dir) span.dir = originalInput.dir;
+          span.textContent = originalInput.value || ' ';
+          target.replaceWith(span);
+        });
+        clone.querySelectorAll('.no-print').forEach(function(el){el.remove();});
+        clone.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+        return clone;
       }
-      document.getElementById('printBtn').addEventListener('click', function () {
+      function makePrintSheet() {
+        const sheet = document.createElement('section');
+        sheet.className = 'print-sheet';
+        sheet.setAttribute('aria-label','صفحة وصل تسليم A4');
+        const stripe = document.querySelector('.paper > .top-stripe').cloneNode(true);
+        sheet.appendChild(stripe);
+        const body = document.createElement('div');
+        body.className = 'print-page-body';
+        for (const selector of ['.paper-body > .header','.paper-body > .summary','.paper-body > .document-details','.paper-body .section-head']) {
+          body.appendChild(textClone(document.querySelector(selector)));
+        }
+        const area = document.createElement('div');
+        area.className = 'page-agent-area';
+        body.appendChild(area);
+        for (const selector of ['.paper-body > .delivery-note','.paper-body > .confirmation-line','.paper-body > .footer']) {
+          body.appendChild(textClone(document.querySelector(selector)));
+        }
+        const numbering = document.createElement('div');
+        numbering.className = 'page-number';
+        body.appendChild(numbering);
+        sheet.appendChild(body);
+        printSheets.appendChild(sheet);
+        return {sheet,area,numbering};
+      }
+      function isInsidePage(node, area) {
+        const nodeBox = node.getBoundingClientRect();
+        const areaBox = area.getBoundingClientRect();
+        return nodeBox.bottom + 5 <= areaBox.bottom;
+      }
+      function fitLargeAgent(card, area) {
+        // If a single agent owns many products, reduce only that card's print scale.
+        // It still remains one complete signable section and one indivisible block.
+        let factor = 1;
+        while (!isInsidePage(card, area) && factor > 0.651) {
+          factor = Math.max(0.65, factor - 0.025);
+          card.style.zoom = factor.toFixed(3);
+          card.style.width = (100 / factor).toFixed(3) + '%';
+        }
+        return isInsidePage(card,area);
+      }
+      function buildPrintPages() {
+        refresh();
+        printSheets.replaceChildren();
+        let current = makePrintSheet();
+        let countOnPage = 0;
+        let tinyCards = 0;
+        const cards = Array.from(list.querySelectorAll('.agent-card'));
+        cards.forEach(function (original) {
+          const cloned = textClone(original);
+          cloned.classList.add('print-clone');
+          cloned.querySelectorAll('.print-hidden-empty').forEach(function(row) { row.remove(); });
+          current.area.appendChild(cloned);
+          if (isInsidePage(cloned,current.area)) {
+            countOnPage++;
+            return;
+          }
+          // If the section does not fit below another agent, move ALL of it to the next sheet.
+          if (countOnPage) {
+            cloned.remove();
+            current = makePrintSheet();
+            current.area.appendChild(cloned);
+            countOnPage = 0;
+          }
+          if (!isInsidePage(cloned,current.area) && !fitLargeAgent(cloned,current.area)) {
+            tinyCards++;
+            // Unusually large sections remain marked for review rather than silently clipping.
+            cloned.style.outline = '2px solid #bd4545';
+          }
+          countOnPage++;
+        });
+        lastPageCount = printSheets.children.length;
+        Array.from(printSheets.children).forEach(function (sheet,i) {
+          const n = i + 1;
+          sheet.querySelector('.page-number').textContent = 'الصفحة ' + n + ' من ' + lastPageCount;
+          const caption = sheet.querySelector('.section-head small');
+          if (caption) caption.textContent = 'الصفحة ' + n + ' من ' + lastPageCount + ' — توقيع مستقل لكل وكيل';
+        });
+        document.getElementById('previewStatus').textContent = lastPageCount + ' صفحة A4' + (tinyCards ? ' | يوجد وكيل بعدد منتجات يفوق مساحة صفحة واحدة' : ' | الأقسام كاملة دون تقسيم');
+        return {pages:lastPageCount,oversize:tinyCards};
+      }
+      function printReceipt() {
         if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-        refresh(); save(); window.print();
+        save();
+        const result=buildPrintPages();
+        if (result.oversize) {
+          alert('تنبيه: يوجد وكيل لديه عدد كبير جداً من المنتجات لا يتّسع في ورقة A4 واحدة حتى بعد تصغير قسمه. يرجى تقليل المنتجات الخاصة بهذا الوكيل أو توزيعها على وصلين للحفاظ على وضوح التوقيع.');
+          return;
+        }
+        window.print();
+      }
+      document.getElementById('printBtn').addEventListener('click',printReceipt);
+      document.getElementById('previewPrintBtn').addEventListener('click',function () {
+        buildPrintPages();
+        document.body.classList.add('preview-open');
+        printWorkspace.setAttribute('aria-hidden','false');
+        document.getElementById('closePreviewBtn').focus();
       });
-      window.addEventListener('beforeprint', function () { refresh(); save(); fitOneA4Page(); });
-      window.addEventListener('afterprint', function () {
-        document.documentElement.style.removeProperty('--print-zoom');
-        document.documentElement.style.removeProperty('--print-width');
+      document.getElementById('closePreviewBtn').addEventListener('click',function () {
+        document.body.classList.remove('preview-open');
+        printWorkspace.setAttribute('aria-hidden','true');
+        document.getElementById('previewPrintBtn').focus();
       });
+      document.getElementById('printFromPreviewBtn').addEventListener('click',printReceipt);
+      document.addEventListener('keydown',function(e){
+        if (e.key === 'Escape' && document.body.classList.contains('preview-open'))
+          document.getElementById('closePreviewBtn').click();
+      });
+      window.addEventListener('beforeprint',buildPrintPages);
 
       /* Native XLSX reader: no CDN and no internet required. Chrome/Edge support raw DEFLATE. */
       const excelFile = document.getElementById('excelFile');
@@ -757,8 +897,8 @@
         refresh();save();hideImport();
         const count=grouped.size;
         document.getElementById('saveStatus').textContent='✓ تم استيراد '+items.length+' حالة لـ'+count+' وكيل/مستلم ويمكن تعديلها';
-        if(list.querySelectorAll('.agent-card').length>5 || document.getElementById('productCount').textContent>20)
-          alert('تم الاستيراد. عدد الوكلاء أو المنتجات كبير؛ راجع معاينة الطباعة فقد تحتاج تقسيم الوصل على عدة صفحات A4 للحفاظ على وضوح التواقيع.');
+        if(list.querySelectorAll('.agent-card').length>5 || Number(document.getElementById('productCount').textContent)>20)
+          document.getElementById('saveStatus').textContent += ' | سيتم توزيع الطباعة تلقائياً على صفحات A4 مع إبقاء كل وكيل كاملاً';
       });
 
       initialize(false);
