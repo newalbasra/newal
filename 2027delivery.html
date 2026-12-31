@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#192e49">
-  <title>NEWAL | وصل تسليم جماعي - A4</title>
+  <title>NEWAL | وصل تسليم جماعي - Excel Autofill</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -70,11 +70,41 @@
     .product-table { width:100%; border-collapse:collapse; table-layout:fixed; }
     .product-table th { border:1px solid #d7e1e9; background:#f0f4f8; color:#425d72; padding:3px 2px; font-size:8.5px; font-weight:800; line-height:1.3; }
     .product-table td { border:1px solid #d8e1e8; padding:0; }
-    .product-table .col-qty { width:11%; }
-    .product-table .col-code { width:24%; }
-    .product-table .col-status { width:22%; }
-    .product-table .col-notes { width:36%; }
-    .product-table .col-action { width:7%; }
+    /* Six fields: REF and serial number are traceable from ServisSoft Excel */
+    .product-table .col-qty { width:8%; }
+    .product-table .col-ref { width:14%; }
+    .product-table .col-code { width:18%; }
+    .product-table .col-serial { width:24%; }
+    .product-table .col-status { width:17%; }
+    .product-table .col-notes { width:13%; }
+    .product-table .col-action { width:6%; }
+    .product-table input[data-product-field="serial"] { font-size:8px; direction:ltr; }
+    .product-table input[data-product-field="reference"] { direction:ltr; }
+    .import-file { display:none; }
+    .import-overlay { position:fixed; inset:0; background:#0d1d31aa; display:none; justify-content:center; align-items:center; z-index:50; padding:16px; }
+    .import-overlay.open { display:flex; }
+    .import-panel { width:min(1040px,100%); max-height:calc(100vh - 32px); display:flex; flex-direction:column; overflow:hidden; background:white; border-radius:12px; box-shadow:0 30px 90px #07162866; font-size:12px; }
+    .import-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:16px 20px 11px; border-bottom:1px solid #e2e9ef; }
+    .import-header h3 { margin:0 0 4px; font-size:17px; color:var(--navy); }
+    .import-header p { margin:0; color:var(--muted); }
+    .import-close { background:white; border:1px solid #cfdae4; border-radius:7px; padding:5px 11px; font-size:19px; color:var(--navy); }
+    .import-controls { padding:12px 18px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .import-search { flex:1; min-width:210px; padding:10px 12px; border:1px solid #cfdae4; border-radius:7px; }
+    .import-stats { background:#eef5fa; color:var(--navy); border:1px solid #dce7ef; border-radius:7px; padding:9px 12px; font-weight:800; }
+    .import-help { color:#526a7e; padding:0 20px 10px; font-size:11px; }
+    .import-table-wrap { overflow:auto; margin:0 16px 12px; border:1px solid #d8e2eb; border-radius:6px; max-height:52vh; }
+    .import-table { border-collapse:collapse; width:100%; min-width:820px; white-space:nowrap; }
+    .import-table th { position:sticky; top:0; z-index:1; background:#eaf1f7; padding:9px 7px; color:var(--navy); text-align:right; border-bottom:1px solid #ccdae6; }
+    .import-table td { padding:7px; border-bottom:1px solid #e9eef3; max-width:230px; overflow:hidden; text-overflow:ellipsis; }
+    .import-table tr:hover td { background:#f6fafc; }
+    .import-table input[type=checkbox] { width:17px; height:17px; accent-color:#176b95; cursor:pointer; }
+    .import-table .ltr { direction:ltr; text-align:left; }
+    .import-footer { display:flex; flex-wrap:wrap; gap:9px; align-items:center; justify-content:space-between; padding:12px 19px; border-top:1px solid #e2e9ef; }
+    .import-mode { display:flex; gap:13px; flex-wrap:wrap; color:#40586c; font-weight:700; }
+    .import-mode label { cursor:pointer; }
+    .import-message { padding:0 20px 10px; color:var(--red); font-weight:700; }
+    .import-loader { color:#25709c; font-weight:800; }
+    @media screen and (max-width:670px) { .import-panel { font-size:11px; } .import-header { padding:10px; } .import-controls { padding:9px; } .import-table-wrap { margin:0 7px 8px; } .import-footer { padding:10px; } }
     .product-table input { display:block; width:100%; min-width:0; height:23px; padding:2px 3px; border:0; border-radius:0; color:var(--ink); background:transparent; text-align:center; font-size:9.5px; }
     .product-table input[type=number] { appearance:textfield; -moz-appearance:textfield; }
     .product-table input[type=number]::-webkit-inner-spin-button,
@@ -131,7 +161,8 @@
       .signature-caption { font-size:8.5px; }
       .signature-rule { font-size:7px; }
       .product-table th { padding:2px 1px; font-size:8px; }
-      .product-table input { height:20px; padding:1px 2px; font-size:9px; box-shadow:none!important; }
+      .product-table input { height:20px; padding:1px 2px; font-size:8.3px; box-shadow:none!important; }
+      .product-table input[data-product-field="serial"] { font-size:7px; letter-spacing:-.35px; }
       .delivery-note { margin-top:7px; padding:5px 8px; }
       .delivery-note p { font-size:8.5px; line-height:1.4; }
       .confirmation-line { margin-top:8px; padding-top:5px; }
@@ -147,6 +178,8 @@
   <div class="toolbar no-print">
     <div class="toolbar-group">
       <button id="printBtn" class="btn btn-primary" type="button">🖨️ طباعة / حفظ PDF</button>
+      <button id="importExcelBtn" class="btn" type="button">📥 استيراد ملف Excel</button>
+      <input id="excelFile" class="import-file" type="file" accept=".xlsx,.xlsm,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
       <button id="addAgentTop" class="btn btn-add" type="button">＋ إضافة وكيل جديد</button>
       <button id="resetBtn" class="btn btn-secondary" type="button">بدء وصل جديد</button>
     </div>
@@ -164,7 +197,7 @@
         <div class="heading">
           <div class="eyebrow">DELIVERY RECEIPT</div>
           <h2>وصل تسليم جماعي</h2>
-          <p></p>
+          <p>تسليم عدة وكلاء في وصل A4 واحد</p>
         </div>
       </header>
 
@@ -181,7 +214,7 @@
       </section>
 
       <section aria-label="قائمة الوكلاء">
-        <div class="section-head"><h3>قائمة الوكلاء والمنتجات المستلمة</h3><small>توقيع مستقل مقابل كل وكيل</small></div>
+        <div class="section-head"><h3>قائمة الوكلاء والمنتجات المستلمة</h3><small>يمكن التعديل يدوياً بعد الاستيراد من Excel — توقيع مستقل لكل وكيل</small></div>
         <div id="agentsList"></div>
         <div class="no-print" style="text-align:center;margin-bottom:22px"><button class="btn btn-add" id="addAgentBottom" type="button">＋ إضافة وكيل آخر إلى نفس الوصل</button></div>
       </section>
@@ -224,9 +257,11 @@
           <table class="product-table" aria-label="منتجات الوكيل">
             <thead><tr>
               <th class="col-qty">العدد</th>
-              <th class="col-code">كود المنتج</th>
+              <th class="col-ref">REF#</th>
+              <th class="col-code">الموديل</th>
+              <th class="col-serial">الرقم التسلسلي</th>
               <th class="col-status">الحالة</th>
-              <th class="col-notes">الملاحظات</th>
+              <th class="col-notes">ملاحظات</th>
               <th class="col-action no-print">إجراء</th>
             </tr></thead>
             <tbody></tbody>
@@ -243,12 +278,49 @@
   <template id="productTemplate">
     <tr>
       <td><input data-product-field="quantity" type="number" min="1" step="1" value="1" aria-label="العدد"></td>
-      <td><input data-product-field="code" type="text" placeholder="كود / موديل" aria-label="كود المنتج"></td>
+      <td><input data-product-field="reference" type="text" placeholder="REF" aria-label="رقم الحالة REF"></td>
+      <td><input data-product-field="code" type="text" placeholder="الموديل" aria-label="الموديل"></td>
+      <td><input data-product-field="serial" type="text" placeholder="Serial" aria-label="الرقم التسلسلي"></td>
       <td><input data-product-field="status" type="text" placeholder="الحالة" aria-label="الحالة"></td>
       <td><input data-product-field="notes" type="text" placeholder="الملاحظات" aria-label="ملاحظات المنتج"></td>
       <td class="row-action no-print"><button type="button" class="remove-product" aria-label="حذف المنتج" title="حذف المنتج">×</button></td>
     </tr>
   </template>
+
+
+  <div id="importOverlay" class="import-overlay no-print" role="dialog" aria-modal="true" aria-labelledby="importTitle" aria-hidden="true">
+    <div class="import-panel">
+      <div class="import-header">
+        <div><h3 id="importTitle">استيراد بيانات التسليم من Excel</h3>
+          <p id="importFileLabel">حدد الحالات المطلوبة، وستُجمع منتجات كل وكيل تحت اسمه تلقائياً.</p></div>
+        <button id="importClose" type="button" class="import-close" aria-label="إغلاق">×</button>
+      </div>
+      <div class="import-controls">
+        <input id="importSearch" class="import-search" type="search" placeholder="ابحث بالاسم، REF، الموديل أو الرقم التسلسلي...">
+        <button id="selectVisible" class="btn" type="button">تحديد كل النتائج الظاهرة</button>
+        <button id="clearSelection" class="btn" type="button">إلغاء التحديد</button>
+        <span id="importStats" class="import-stats">0 حالة محددة</span>
+      </div>
+      <div class="import-help">يمكن اختيار حالات متفرقة من ملف ServisSoft. التواقيع تبقى فارغة للكتابة اليدوية، وجميع الخانات قابلة للتعديل بعد الاستيراد.</div>
+      <div class="import-table-wrap">
+        <table class="import-table">
+          <thead><tr><th>اختيار</th><th>REF#</th><th>اسم الوكيل / المستلم</th><th>الموديل</th><th>الرقم التسلسلي</th><th>رقم الهاتف</th><th>المنطقة</th><th>الحالة</th></tr></thead>
+          <tbody id="importRows"></tbody>
+        </table>
+      </div>
+      <div class="import-message" id="importMessage" role="status"></div>
+      <div class="import-footer">
+        <div class="import-mode">
+          <label><input type="radio" name="importMode" value="replace" checked> استبدال بيانات الوكلاء الحالية</label>
+          <label><input type="radio" name="importMode" value="append"> إضافة إلى الوصل الحالي</label>
+        </div>
+        <div class="toolbar-group">
+          <button id="cancelImport" class="btn" type="button">إلغاء</button>
+          <button id="applyImport" class="btn btn-add" type="button">إدراج الحالات المحددة في الوصل</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -297,7 +369,7 @@
         return card;
       }
       function filledProduct(row) {
-        return ['code', 'status', 'notes'].some(function (name) {
+        return ['reference', 'code', 'serial', 'status', 'notes'].some(function (name) {
           const input = row.querySelector('[data-product-field="' + name + '"]');
           return input && input.value.trim() !== '';
         });
@@ -426,6 +498,269 @@
         document.documentElement.style.removeProperty('--print-zoom');
         document.documentElement.style.removeProperty('--print-width');
       });
+
+      /* Native XLSX reader: no CDN and no internet required. Chrome/Edge support raw DEFLATE. */
+      const excelFile = document.getElementById('excelFile');
+      const overlay = document.getElementById('importOverlay');
+      const tbodyPreview = document.getElementById('importRows');
+      const selectedCases = new Set();
+      let importedCases = [];
+      const decoder = new TextDecoder('utf-8');
+
+      function parseXML(xml) {
+        const doc = new DOMParser().parseFromString(xml, 'application/xml');
+        if (doc.getElementsByTagName('parsererror').length) throw new Error('تعذر قراءة ملف Excel (تنسيق XML غير سليم).');
+        return doc;
+      }
+      function colNumber(ref) {
+        let n = 0;
+        for (const letter of ref.toUpperCase()) n = n * 26 + letter.charCodeAt(0) - 64;
+        return n - 1;
+      }
+      async function unpackExcel(buffer) {
+        const view = new DataView(buffer), bytes = new Uint8Array(buffer);
+        let eocd = -1;
+        for (let p = buffer.byteLength - 22; p >= Math.max(0, buffer.byteLength - 65557); p--) {
+          if (view.getUint32(p, true) === 0x06054b50) { eocd = p; break; }
+        }
+        if (eocd < 0) throw new Error('هذا الملف ليس بصيغة XLSX صحيحة.');
+        const count = view.getUint16(eocd + 10, true);
+        let p = view.getUint32(eocd + 16, true);
+        const entries = new Map();
+        for (let i = 0; i < count; i++) {
+          if (view.getUint32(p, true) !== 0x02014b50) throw new Error('تعذر قراءة قائمة ملفات Excel الداخلية.');
+          const method = view.getUint16(p + 10, true), size = view.getUint32(p + 20, true);
+          const nameLen = view.getUint16(p + 28, true), extraLen = view.getUint16(p + 30, true), commentLen = view.getUint16(p + 32, true);
+          const loc = view.getUint32(p + 42, true);
+          const name = decoder.decode(bytes.subarray(p + 46, p + 46 + nameLen)).replace(/^\//, '');
+          if (view.getUint32(loc, true) !== 0x04034b50) throw new Error('بيانات ZIP غير صحيحة.');
+          const start = loc + 30 + view.getUint16(loc + 26, true) + view.getUint16(loc + 28, true);
+          entries.set(name, {method, start, size});
+          p += 46 + nameLen + extraLen + commentLen;
+        }
+        async function read(name) {
+          const item = entries.get(name);
+          if (!item) return null;
+          const chunk = bytes.slice(item.start, item.start + item.size);
+          if (item.method === 0) return decoder.decode(chunk);
+          if (item.method !== 8) throw new Error('طريقة ضغط XLSX غير مدعومة.');
+          if (typeof DecompressionStream === 'undefined') throw new Error('استخدم إصداراً حديثاً من Chrome أو Edge لاستيراد Excel.');
+          const stream = new Blob([chunk]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+          return decoder.decode(await new Response(stream).arrayBuffer());
+        }
+        const workbookSource = await read('xl/workbook.xml');
+        if (!workbookSource) throw new Error('ملف Excel لا يحتوي على بيانات المصنف.');
+        const wb = parseXML(workbookSource);
+        const sheet = wb.getElementsByTagName('sheet')[0];
+        if (!sheet) throw new Error('لم يتم العثور على ورقة بيانات في Excel.');
+        const relId = sheet.getAttribute('r:id') || sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+        const relSource = await read('xl/_rels/workbook.xml.rels');
+        let sheetPath = 'xl/worksheets/sheet1.xml';
+        if (relSource && relId) {
+          const relNodes = parseXML(relSource).getElementsByTagName('Relationship');
+          for (const rel of relNodes) if (rel.getAttribute('Id') === relId) {
+            const target = rel.getAttribute('Target') || '';
+            sheetPath = target.startsWith('/') ? target.replace(/^\//,'') : ('xl/' + target.replace(/^\.\//,''));
+            break;
+          }
+        }
+        const sheetXML = await read(sheetPath);
+        if (!sheetXML) throw new Error('تعذر العثور على ورقة Excel الأولى.');
+        const sharedXML = await read('xl/sharedStrings.xml');
+        const shared = [];
+        if (sharedXML) for (const si of parseXML(sharedXML).getElementsByTagName('si')) {
+          shared.push(Array.from(si.getElementsByTagName('t')).map(n => n.textContent).join(''));
+        }
+        const xmlDoc = parseXML(sheetXML);
+        const records = [];
+        for (const row of xmlDoc.getElementsByTagName('row')) {
+          const cells = [];
+          for (const cell of row.getElementsByTagName('c')) {
+            const letter = (cell.getAttribute('r') || '').match(/^[A-Z]+/i);
+            if (!letter) continue;
+            const type = cell.getAttribute('t') || '';
+            const v = cell.getElementsByTagName('v')[0];
+            let value = v ? v.textContent : '';
+            if (type === 's') value = shared[Number(value)] || '';
+            else if (type === 'inlineStr') value = Array.from(cell.getElementsByTagName('t')).map(n=>n.textContent).join('');
+            cells[colNumber(letter[0])] = String(value == null ? '' : value);
+          }
+          if (cells.some(v => v && v.trim())) records.push(cells);
+        }
+        return records;
+      }
+      function parseCSV(text) {
+        const result = [], row = [];
+        let value = '', inQuotes = false;
+        text = text.replace(/^\uFEFF/, '');
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (inQuotes) {
+            if (c === '"' && text[i+1] === '"') { value += '"'; i++; }
+            else if (c === '"') inQuotes = false;
+            else value += c;
+          } else if (c === '"') inQuotes = true;
+          else if (c === ',') { row.push(value); value=''; }
+          else if (c === '\n' || c === '\r') {
+            if (c === '\r' && text[i+1] === '\n') i++;
+            row.push(value); if (row.some(v => v.trim())) result.push(row.slice());
+            row.length = 0; value = '';
+          } else value += c;
+        }
+        row.push(value); if (row.some(v => v.trim())) result.push(row);
+        return result;
+      }
+      function normalizeHeading(text) { return String(text || '').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim().toLowerCase(); }
+      function cleanName(raw) { return String(raw || '').replace(/^\s*\([^)]{2,35}\)\s*/, '').trim(); }
+      function cleanPhone(raw) {
+        const original = String(raw || '').trim();
+        if (/^7\d{9}$/.test(original)) return '0' + original;
+        return original;
+      }
+      function cleanStatus(raw) {
+        let value = String(raw || '').replace(/\u00a0/g,' ').trim();
+        if (!value || value === '-') return '';
+        const match = value.match(/^\s*(\d+)\s*[-–]\s*(.*?)(?=\s*1\s*[-–]\s*إنشاء|$)/);
+        if (match && match[2]) value = match[2].trim();
+        // Some ServisSoft exports concatenate all dropdown alternatives in one cell.
+        const next = value.search(/\s*1\s*[-–]\s*إنشاء/);
+        if (next > 2) value = value.slice(0, next).trim();
+        return value.replace(/^المنتج\s+/, '').slice(0, 65);
+      }
+      function mapExcelRows(rows) {
+        if (!rows || rows.length < 2) throw new Error('ملف Excel فارغ أو لا يحتوي على بيانات.');
+        const headers = rows[0].map(normalizeHeading);
+        function indexOf(names) {
+          for (const n of names) {
+            const ix = headers.indexOf(normalizeHeading(n));
+            if (ix >= 0) return ix;
+          }
+          return -1;
+        }
+        const cols = {
+          name:indexOf(['اسم','اسم الوكيل','اسم الوكيل / المستلم','اسم الزبون','customer name','name','dealer']),
+          reference:indexOf(['رقم المصدر','ref#','ref','reference','service number','رقم الحالة','رقم المرجع']),
+          phone:indexOf(['تليفون محمول','رقم الهاتف','الهاتف','mobile','phone']),
+          model:indexOf(['نموذج','الموديل','كود المنتج','model','product code']),
+          serial:indexOf(['الرقم التسلسلي','serial number','serial','serial no','sn']),
+          status:indexOf(['حالة','الحالة','status']),
+          address:indexOf(['عنوان العميل','العنوان','address']),
+          area:indexOf(['المنطقة','المنطقه','area','district']),
+          province:indexOf(['مقاطعة','province','city']),
+        };
+        if (cols.name < 0 || (cols.model < 0 && cols.reference < 0))
+          throw new Error('لم أتعرف على الأعمدة الأساسية. المطلوب: اسم + نموذج أو رقم المصدر (REF).');
+        const get = (r, i) => i < 0 ? '' : String(r[i] == null ? '' : r[i]).trim();
+        return rows.slice(1).map((r,i) => {
+          const nameRaw=get(r,cols.name);
+          const province=get(r,cols.province), area=get(r,cols.area);
+          const rawAddr=get(r,cols.address);
+          // ServisSoft occasionally exports the customer's phone in the address column.
+          const phoneLike = rawAddr.replace(/\D/g,'').length >= 9 && !/[a-zA-Z\u0600-\u06FF]/.test(rawAddr);
+          const addr = phoneLike ? '' : rawAddr;
+          const address=(addr && addr !== '-' ? addr : [area,province].filter(x=>x && x !== '-' && !/^(basra|iraq)$/i.test(x)).join(' - ')) || (area || province);
+          return {
+            id:i, key:nameRaw || 'بلا اسم', name:cleanName(nameRaw) || 'بدون اسم',
+            phone:cleanPhone(get(r,cols.phone)), address,
+            reference:get(r,cols.reference), code:get(r,cols.model),
+            serial:get(r,cols.serial), status:cleanStatus(get(r,cols.status)), notes:'', quantity:'1'
+          };
+        }).filter(r => r.name !== 'بدون اسم' || r.reference || r.code);
+      }
+      function importFilter() {
+        const query = document.getElementById('importSearch').value.trim().toLowerCase();
+        return importedCases.filter(rec => !query || [rec.name,rec.phone,rec.address,rec.reference,rec.code,rec.serial,rec.status].join(' ').toLowerCase().includes(query));
+      }
+      function renderImportPreview() {
+        tbodyPreview.replaceChildren();
+        const visible = importFilter();
+        const frag = document.createDocumentFragment();
+        visible.forEach(rec => {
+          const tr = document.createElement('tr');
+          const tdCheck = document.createElement('td'), check = document.createElement('input');
+          check.type = 'checkbox'; check.checked=selectedCases.has(rec.id); check.dataset.index=rec.id;
+          check.setAttribute('aria-label','اختيار الحالة '+rec.reference);
+          tdCheck.appendChild(check); tr.appendChild(tdCheck);
+          for (const key of ['reference','name','code','serial','phone','address','status']) {
+            const td=document.createElement('td'); td.textContent=rec[key]; td.title=rec[key];
+            if (key==='serial' || key==='reference' || key==='phone') td.className='ltr';
+            tr.appendChild(td);
+          }
+          frag.appendChild(tr);
+        });
+        tbodyPreview.appendChild(frag);
+        document.getElementById('importStats').textContent=selectedCases.size+' حالة محددة من '+importedCases.length+' | المعروض '+visible.length;
+      }
+      function showImport() { overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); document.getElementById('importSearch').focus(); }
+      function hideImport() { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); }
+      document.getElementById('importExcelBtn').addEventListener('click',()=>{excelFile.value='';excelFile.click();});
+      document.getElementById('importClose').addEventListener('click', hideImport);
+      document.getElementById('cancelImport').addEventListener('click', hideImport);
+      overlay.addEventListener('click', e=>{if(e.target===overlay)hideImport();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape' && overlay.classList.contains('open'))hideImport();});
+      excelFile.addEventListener('change', async function () {
+        const file=this.files && this.files[0]; if (!file) return;
+        const feedback=document.getElementById('saveStatus');
+        feedback.textContent='جاري قراءة Excel...';
+        try {
+          if (file.size > 20*1024*1024) throw new Error('الملف كبير جداً (الحد الأقصى 20 ميغابايت).');
+          let rows;
+          if (/\.csv$/i.test(file.name)) rows=parseCSV(await file.text());
+          else if (/\.(xlsx|xlsm)$/i.test(file.name)) rows=await unpackExcel(await file.arrayBuffer());
+          else throw new Error('الرجاء اختيار ملف Excel بصيغة XLSX أو CSV.');
+          importedCases=mapExcelRows(rows); selectedCases.clear();
+          document.getElementById('importSearch').value='';
+          document.getElementById('importFileLabel').textContent=file.name+' — '+importedCases.length+' حالة. حدد الحالات التي ستُسلّم فعلياً.';
+          document.getElementById('importMessage').textContent='';
+          renderImportPreview();showImport();feedback.textContent='✓ تم فتح ملف Excel بنجاح';
+        } catch(err) {
+          feedback.textContent='تعذر استيراد ملف Excel';
+          alert('تعذر استيراد الملف: '+(err && err.message || err));
+        }
+      });
+      tbodyPreview.addEventListener('change',e=>{
+        if(e.target.matches('input[type="checkbox"]')) {
+          const id=Number(e.target.dataset.index);
+          if(e.target.checked)selectedCases.add(id);else selectedCases.delete(id);
+          renderImportPreview();
+        }
+      });
+      document.getElementById('importSearch').addEventListener('input',renderImportPreview);
+      document.getElementById('selectVisible').addEventListener('click',()=>{for(const rec of importFilter())selectedCases.add(rec.id);renderImportPreview();});
+      document.getElementById('clearSelection').addEventListener('click',()=>{selectedCases.clear();renderImportPreview();});
+      document.getElementById('applyImport').addEventListener('click',()=>{
+        const items=importedCases.filter(rec=>selectedCases.has(rec.id));
+        if(!items.length){ document.getElementById('importMessage').textContent='اختر حالة واحدة على الأقل قبل الاستيراد.';return; }
+        const grouped=new Map();
+        for(const rec of items) {
+          // Original account name groups all products of the same vendor, including duplicate models.
+          const key=normalizeHeading(rec.key);
+          if(!grouped.has(key))grouped.set(key,{name:rec.name, phone:rec.phone, address:rec.address, products:[]});
+          grouped.get(key).products.push({quantity:'1',reference:rec.reference,code:rec.code,serial:rec.serial,status:rec.status,notes:''});
+        }
+        const mode=document.querySelector('input[name="importMode"]:checked').value;
+        if(mode==='replace' && list.querySelectorAll('.agent-card').length && !confirm('هل تريد استبدال جميع بيانات الوكلاء الحالية بالحالات المحددة من Excel؟'))return;
+        if(mode==='replace')list.replaceChildren();
+        if(mode==='append') {
+          // Discard only the initial completely blank default card.
+          const cards=Array.from(list.querySelectorAll('.agent-card'));
+          if(cards.length===1 && !cards[0].querySelector('[data-agent-field="name"]').value.trim() &&
+             !Array.from(cards[0].querySelectorAll('tbody tr')).some(filledProduct))cards[0].remove();
+        }
+        for(const agent of grouped.values()) {
+          let existing=null;
+          if(mode==='append')existing=Array.from(list.querySelectorAll('.agent-card')).find(card=>
+            normalizeHeading(card.querySelector('[data-agent-field="name"]').value)===normalizeHeading(agent.name));
+          if(existing)agent.products.forEach(item=>addProduct(existing,item));
+          else addAgent(agent,false);
+        }
+        refresh();save();hideImport();
+        const count=grouped.size;
+        document.getElementById('saveStatus').textContent='✓ تم استيراد '+items.length+' حالة لـ'+count+' وكيل/مستلم ويمكن تعديلها';
+        if(list.querySelectorAll('.agent-card').length>5 || document.getElementById('productCount').textContent>20)
+          alert('تم الاستيراد. عدد الوكلاء أو المنتجات كبير؛ راجع معاينة الطباعة فقد تحتاج تقسيم الوصل على عدة صفحات A4 للحفاظ على وضوح التواقيع.');
+      });
+
       initialize(false);
     })();
   </script>
