@@ -43,7 +43,7 @@
     .metric { flex:1; display:flex; align-items:center; justify-content:space-between; border:1px solid #d9e6f0; background:#f5f9fc; border-radius:4px; padding:4px 9px; }
     .metric span { color:#4d687e; font-size:9px; font-weight:700; }
     .metric strong { font:800 15px Arial,sans-serif; color:var(--navy); }
-    .document-details { display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:9px; margin:10px 0 12px; }
+    .document-details { display:grid; grid-template-columns:1fr 2fr; gap:9px; margin:10px 0 12px; }
     .field { min-width:0; }
     .field label { display:block; font-size:9px; color:#496074; font-weight:800; margin-bottom:2px; line-height:1.4; }
     .field input { width:100%; min-width:0; height:28px; padding:4px 7px; border:1px solid #d3dfea; border-radius:5px; outline:0; background:white; color:var(--navy); font-size:10px; font-weight:700; }
@@ -70,16 +70,14 @@
     .product-table { width:100%; border-collapse:collapse; table-layout:fixed; }
     .product-table th { border:1px solid #d7e1e9; background:#f0f4f8; color:#425d72; padding:3px 2px; font-size:8.5px; font-weight:800; line-height:1.3; }
     .product-table td { border:1px solid #d8e1e8; padding:0; }
-    /* Six fields: REF and serial number are traceable from ServisSoft Excel */
+    /* Product table optimized for clear A4 printing without case identifiers */
     .product-table .col-qty { width:8%; }
-    .product-table .col-ref { width:14%; }
-    .product-table .col-code { width:18%; }
-    .product-table .col-serial { width:24%; }
-    .product-table .col-status { width:17%; }
-    .product-table .col-notes { width:13%; }
+    .product-table .col-code { width:25%; }
+    .product-table .col-serial { width:28%; }
+    .product-table .col-status { width:19%; }
+    .product-table .col-notes { width:14%; }
     .product-table .col-action { width:6%; }
     .product-table input[data-product-field="serial"] { font-size:8px; direction:ltr; }
-    .product-table input[data-product-field="reference"] { direction:ltr; }
     .import-file { display:none; }
     .import-overlay { position:fixed; inset:0; background:#0d1d31aa; display:none; justify-content:center; align-items:center; z-index:50; padding:16px; }
     .import-overlay.open { display:flex; }
@@ -148,7 +146,7 @@
     .print-sheet .summary { margin-top:6px; flex:none; }
     .print-sheet .metric { padding:2px 8px; }
     .print-sheet .metric strong { font-size:13px; }
-    .print-sheet .document-details { grid-template-columns:1fr 1fr 1.4fr; gap:8px; margin:7px 0 8px; flex:none; }
+    .print-sheet .document-details { grid-template-columns:1fr 2fr; gap:8px; margin:7px 0 8px; flex:none; }
     .print-sheet .field label { margin-bottom:1px; }
     .print-sheet .print-value { display:block; min-height:21px; padding:2px 4px; font-size:9px; font-weight:700; border-bottom:1px solid #b9c9d7; overflow-wrap:anywhere; white-space:pre-wrap; line-height:1.4; }
     .print-sheet .section-head { margin-bottom:5px; flex:none; }
@@ -165,7 +163,6 @@
     .print-sheet .product-table th { padding:2px 1px; font-size:8px; }
     .print-sheet .product-table td .print-value { min-height:20px; padding:2px 2px; font-size:8.2px; font-weight:600; line-height:1.3; text-align:center; border:0; overflow-wrap:anywhere; }
     .print-sheet .product-table .serial-print { font-size:7px!important; letter-spacing:-.1px; direction:ltr; }
-    .print-sheet .product-table .ref-print { direction:ltr; }
     .print-sheet .delivery-note { flex:none; margin-top:6px; padding:5px 8px; }
     .print-sheet .delivery-note p { font-size:8.3px; line-height:1.4; }
     .print-sheet .confirmation-line { flex:none; margin-top:7px; padding-top:4px; }
@@ -230,7 +227,6 @@
 
       <section class="document-details" aria-label="بيانات الوصل العامة">
         <div class="field"><label for="issueDate">تاريخ إصدار الوصل</label><input id="issueDate" type="text" autocomplete="off" placeholder="يوم/شهر/سنة"></div>
-        <div class="field"><label for="reference">رقم مرجع الوصل</label><input id="reference" type="text" autocomplete="off" placeholder="رقم الوصل"></div>
         <div class="field driver-field"><label for="driver">اسم السائق / مندوب التسليم</label><input id="driver" type="text" autocomplete="off" placeholder="اسم السائق أو المندوب"></div>
       </section>
 
@@ -290,7 +286,6 @@
           <table class="product-table" aria-label="منتجات الوكيل">
             <thead><tr>
               <th class="col-qty">العدد</th>
-              <th class="col-ref">REF#</th>
               <th class="col-code">الموديل</th>
               <th class="col-serial">الرقم التسلسلي</th>
               <th class="col-status">الحالة</th>
@@ -311,7 +306,6 @@
   <template id="productTemplate">
     <tr>
       <td><input data-product-field="quantity" type="number" min="1" step="1" value="1" aria-label="العدد"></td>
-      <td><input data-product-field="reference" type="text" placeholder="REF" aria-label="رقم الحالة REF"></td>
       <td><input data-product-field="code" type="text" placeholder="الموديل" aria-label="الموديل"></td>
       <td><input data-product-field="serial" type="text" placeholder="Serial" aria-label="الرقم التسلسلي"></td>
       <td><input data-product-field="status" type="text" placeholder="الحالة" aria-label="الحالة"></td>
@@ -329,7 +323,7 @@
         <button id="importClose" type="button" class="import-close" aria-label="إغلاق">×</button>
       </div>
       <div class="import-controls">
-        <input id="importSearch" class="import-search" type="search" placeholder="ابحث بالاسم، REF، الموديل أو الرقم التسلسلي...">
+        <input id="importSearch" class="import-search" type="search" placeholder="ابحث بالاسم أو الموديل أو الرقم التسلسلي...">
         <button id="selectVisible" class="btn" type="button">تحديد كل النتائج الظاهرة</button>
         <button id="clearSelection" class="btn" type="button">إلغاء التحديد</button>
         <span id="importStats" class="import-stats">0 حالة محددة</span>
@@ -337,7 +331,7 @@
       <div class="import-help">يمكن اختيار حالات متفرقة من ملف ServisSoft. التواقيع تبقى فارغة للكتابة اليدوية، وجميع الخانات قابلة للتعديل بعد الاستيراد.</div>
       <div class="import-table-wrap">
         <table class="import-table">
-          <thead><tr><th>اختيار</th><th>REF#</th><th>اسم الوكيل / المستلم</th><th>الموديل</th><th>الرقم التسلسلي</th><th>رقم الهاتف</th><th>المنطقة</th><th>الحالة</th></tr></thead>
+          <thead><tr><th>اختيار</th><th>اسم الوكيل / المستلم</th><th>الموديل</th><th>الرقم التسلسلي</th><th>رقم الهاتف</th><th>المنطقة</th><th>الحالة</th></tr></thead>
           <tbody id="importRows"></tbody>
         </table>
       </div>
@@ -362,19 +356,12 @@
       const list = document.getElementById('agentsList');
       const agentTemplate = document.getElementById('agentTemplate');
       const productTemplate = document.getElementById('productTemplate');
-      const sharedFields = ['issueDate', 'reference', 'driver'];
+      const sharedFields = ['issueDate', 'driver'];
       let saveTimer;
 
       function todayString() {
         const d = new Date();
         return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
-      }
-      function newReference() {
-        const d = new Date();
-        const date = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-        const time = String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
-        const suffix = String(Math.floor(Math.random() * 900) + 100);
-        return 'NW-' + date + '-' + time + '-' + suffix;
       }
       function addProduct(card, info) {
         const row = productTemplate.content.firstElementChild.cloneNode(true);
@@ -402,7 +389,7 @@
         return card;
       }
       function filledProduct(row) {
-        return ['reference', 'code', 'serial', 'status', 'notes'].some(function (name) {
+        return ['code', 'serial', 'status', 'notes'].some(function (name) {
           const input = row.querySelector('[data-product-field="' + name + '"]');
           return input && input.value.trim() !== '';
         });
@@ -463,7 +450,6 @@
         list.replaceChildren();
         if (fresh) {
           document.getElementById('issueDate').value = todayString();
-          document.getElementById('reference').value = newReference();
           document.getElementById('driver').value = '';
           addAgent(null, false);
           save();
@@ -521,7 +507,6 @@
           span.className = 'print-value';
           const field = originalInput.dataset.productField || '';
           if (field === 'serial') span.classList.add('serial-print');
-          if (field === 'reference') span.classList.add('ref-print');
           if (originalInput.dir) span.dir = originalInput.dir;
           span.textContent = originalInput.value || ' ';
           target.replaceWith(span);
@@ -819,11 +804,11 @@
           const tr = document.createElement('tr');
           const tdCheck = document.createElement('td'), check = document.createElement('input');
           check.type = 'checkbox'; check.checked=selectedCases.has(rec.id); check.dataset.index=rec.id;
-          check.setAttribute('aria-label','اختيار الحالة '+rec.reference);
+          check.setAttribute('aria-label','اختيار منتج '+rec.code+' للوكيل '+rec.name);
           tdCheck.appendChild(check); tr.appendChild(tdCheck);
-          for (const key of ['reference','name','code','serial','phone','address','status']) {
+          for (const key of ['name','code','serial','phone','address','status']) {
             const td=document.createElement('td'); td.textContent=rec[key]; td.title=rec[key];
-            if (key==='serial' || key==='reference' || key==='phone') td.className='ltr';
+            if (key==='serial' || key==='phone') td.className='ltr';
             tr.appendChild(td);
           }
           frag.appendChild(tr);
@@ -876,7 +861,7 @@
           // Original account name groups all products of the same vendor, including duplicate models.
           const key=normalizeHeading(rec.key);
           if(!grouped.has(key))grouped.set(key,{name:rec.name, phone:rec.phone, address:rec.address, products:[]});
-          grouped.get(key).products.push({quantity:'1',reference:rec.reference,code:rec.code,serial:rec.serial,status:rec.status,notes:''});
+          grouped.get(key).products.push({quantity:'1',code:rec.code,serial:rec.serial,status:rec.status,notes:''});
         }
         const mode=document.querySelector('input[name="importMode"]:checked').value;
         if(mode==='replace' && list.querySelectorAll('.agent-card').length && !confirm('هل تريد استبدال جميع بيانات الوكلاء الحالية بالحالات المحددة من Excel؟'))return;
